@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Parking System</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    .card { padding: 20px; margin: 10px; border-radius: 10px; }
+    .green { background: #8f8; }
+    .red { background: #f88; }
+  </style>
+</head>
+<body>
+
+<h1>🚗 Smart Parking Dashboard</h1>
+
+<div id="gate" class="card">Gate: --</div>
+<div id="slot" class="card">Slot: --</div>
+<div id="distance" class="card">Distance: -- cm</div>
+
+<script>
+  const ws = new WebSocket(`ws://${location.host}/ws`);
+
+  ws.onmessage = event => {
+    const data = JSON.parse(event.data);
+
+    document.getElementById("gate").innerHTML =
+      "Gate: " + data.gate;
+
+    document.getElementById("slot").innerHTML =
+      "Slot: " + data.slot;
+
+    document.getElementById("distance").innerHTML =
+      "Distance: " + data.distance + " cm";
+
+    document.getElementById("slot").className =
+      "card " + (data.slot === "OCCUPIED" ? "red" : "green");
+  };
+</script>
+
+</body>
+</html>
